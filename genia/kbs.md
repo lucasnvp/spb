@@ -63,6 +63,8 @@ WEBUI_DRY_RUN=1 ./init_groups.sh
 WEBUI_DRY_RUN=0 ./init_groups.sh
 WEBUI_DRY_RUN=1 ./init_kb.sh
 WEBUI_DRY_RUN=0 ./init_kb.sh
+WEBUI_DRY_RUN=1 ./init_model.sh
+WEBUI_DRY_RUN=0 ./init_model.sh
 
 # Re crear oikb para que tome la nueva KB
 
@@ -72,8 +74,12 @@ make kb-apply SLUG=municipio
 # Luego
 
 1. Copiar los documentos al bind de OIKB:
-   rsync -avz --progress -e "ssh -p 2022" \
-   ./documentos/ desafia@chat.labestia.camba.coop:/home/ubuntu/desafia/clients/municipio/openwebui-sync/init_data/local-rag-src/
+
+```
+rsync -avz --progress -e "ssh -p 2022" \
+./documentos/ desafia@chat.labestia.camba.coop:/home/ubuntu/desafia/clients/municipio/openwebui-sync/init_data/local-rag-src/
+```
+
 2. Esperar el intervalo (OIKB_INTERVAL=5m) para que detecte los archivos
 3. Verificar:
    docker ps --filter name=municipio-oikb-1
